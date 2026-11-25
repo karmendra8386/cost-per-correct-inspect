@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cost-per-correct-inspect"
+version = "1.0.0"
+description = "Cost Per Correct: a cost-per-correct-answer micro-benchmark for LLM evaluation, implemented for Inspect AI. Five easy-tier tasks graded deterministically; the scorer prices each run's token usage and reports cost per correct answer alongside accuracy."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "CC BY 4.0" }
+authors = [
+    { name = "Karmendra Pandey", email = "karmendra8386@gmail.com" },
+]
+keywords = ["inspect-ai", "evaluation", "benchmark", "llm", "cost"]
+dependencies = [
+    "inspect_ai>=0.3.200",
+    "tokenecon>=0.2.3",
+    "datasets>=2.14",
+]
+
+[project.urls]
+Homepage = "https://doi.org/10.5281/zenodo.23439614"
+Dataset = "https://huggingface.co/datasets/karmendra8386/cost-per-correct"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cost_per_correct_inspect"]
+
+[tool.hatch.build]
+artifacts = ["src/cost_per_correct_inspect/prices.json"]

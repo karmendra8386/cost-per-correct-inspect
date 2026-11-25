@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the dataset deposit."
+type: dataset
+title: "Cost Per Correct: a verified benchmark of cost per correct answer for AI agents"
+version: 1.0.0
+date-released: "2026-10-11"
+license: CC-BY-4.0
+doi: 10.5281/zenodo.23439614
+url: "https://doi.org/10.5281/zenodo.23439614"
+repository-code: "https://github.com/karmendra8386/cost-per-correct-inspect"
+authors:
+  - family-names: Pandey
+    given-names: Karmendra
+    orcid: "https://orcid.org/0009-0000-3461-9889"
+    affiliation: "TEKsystems — AI & ML Practice"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.23439614
+    description: "Cost Per Correct dataset, version 1.0.0 (this deposit)"
+  - type: doi
+    value: 10.5281/zenodo.23439613
+    description: "Cost Per Correct dataset, concept DOI (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.23427025
+    description: "tokenecon software (the pricing engine used by the scorer)"
+  - type: url
+    value: "https://huggingface.co/datasets/karmendra8386/cost-per-correct"
+    description: "Hugging Face mirror of the dataset (pinned revision in the task code)"
+  - type: url
+    value: "https://www.kaggle.com/benchmarks/karmendra8386/cost-per-correct"
+    description: "Canonical live benchmark on Kaggle Benchmarks"
+keywords:
+  - llm-evaluation
+  - benchmark
+  - cost-efficiency
+  - cost-per-correct
+  - inspect-ai
+abstract: >-
+  Cost Per Correct is a five-task, easy-tier micro-benchmark that scores
+  LLM runs on cost per correct answer (total run spend in USD divided by
+  correct answers), always reported alongside accuracy. Tasks are graded
+  by deterministic regex assertions — no LLM judge. This repository is the
+  Inspect AI implementation donated for listing in the Inspect Evals
+  Register: its scorer prices each run's token usage with tokenecon from a
+  dated price snapshot and reports accuracy and cost per correct as paired
+  metrics.
