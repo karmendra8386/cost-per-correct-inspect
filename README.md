@@ -1,5 +1,25 @@
 # Cost Per Correct — for Inspect AI
 
+**Score LLM runs on cost per correct answer — total run spend (USD) ÷ number of correct answers — always reported alongside accuracy.**
+
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![Dataset DOI](https://img.shields.io/badge/Dataset%20DOI-10.5281%2Fzenodo.23439614-blue.svg)](https://doi.org/10.5281/zenodo.23439614)
+[![Hugging Face dataset](https://img.shields.io/badge/Hugging%20Face-karmendra8386%2Fcost--per--correct-yellow.svg)](https://huggingface.co/datasets/karmendra8386/cost-per-correct)
+
+**Who it's for:** Anyone evaluating LLMs or AI agents who needs to know what a correct answer actually costs — not just whether the model got it right — across models, harnesses, or provider routes.
+
+**Proof:** Suite **v1.0.0** — 5 tasks, easy tier, graded by deterministic regex (no LLM judge). The `mockllm` verification logs in [`logs/`](logs/README.md) show the pipeline end-to-end: accuracy 1.0 (5/5) on scripted correct answers and 0.6 (3/5) on a mixed scripted run. Those logs are pipeline verification with scripted outputs, **not** model results.
+
+**Quickstart (no API key — runs the `mockllm` verification):**
+
+```bash
+pip install . && python logs/run_verification.py
+```
+
+**Links:** [Dataset (Zenodo, DOI 10.5281/zenodo.23439614)](https://doi.org/10.5281/zenodo.23439614) · [Dataset (Hugging Face)](https://huggingface.co/datasets/karmendra8386/cost-per-correct) · [Methods](METHODS.md) · [Errata](ERRATA.md) · [Verification logs](logs/README.md)
+
+---
+
 **The donation is the metric; the tasks are its reference suite.** Cost Per
 Correct scores a model run on **cost per correct answer** — total run spend
 (USD) ÷ number of correct answers — always reported alongside accuracy,
@@ -27,6 +47,21 @@ names:
   disclosed at the time and carried in [ERRATA.md](ERRATA.md).
 
 ## Run it
+
+Quickstart — no API key needed. This runs the `mockllm` verification
+(scripted outputs — **not** model results) and regenerates the logs in
+`logs/`:
+
+```bash
+pip install . && python logs/run_verification.py
+```
+
+Expected: the all-correct run reports accuracy 1.0 (`n_correct` = 5) and
+the mixed run reports accuracy 0.6 (`n_correct` = 3); cost per correct is
+NaN in both because `mockllm` is not in the price snapshot — see
+[`logs/README.md`](logs/README.md).
+
+Run it against a real model:
 
 ```bash
 uv sync            # or: pip install .
