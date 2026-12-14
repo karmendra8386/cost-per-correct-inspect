@@ -89,4 +89,22 @@ zero-correct guard. See `logs/README.md`.
 
 CC BY 4.0 (see `LICENSE`). Maintained by Karmendra Pandey
 (ORCID [0009-0000-3461-9889](https://orcid.org/0009-0000-3461-9889)),
-Practice Architect, AI & ML Practice, TEKsystems.
+Practice Architect, AI & ML Practice, TEKsystems Global Services.
+
+## Citation
+
+If you use this benchmark or cite any number from this suite, please cite the dataset deposit:
+
+```bibtex
+@misc{pandey2026costpercorrect,
+  author       = {Pandey, Karmendra},
+  title        = {Cost Per Correct: a verified benchmark of cost per correct answer for AI agents},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.23439613},
+  url          = {https://doi.org/10.5281/zenodo.23439613},
+  note         = {Concept DOI (all versions). Current version: v2.0.0, DOI 10.5281/zenodo.24879508}
+}
+```
+
+A `CITATION.cff` file is included for automated citation tooling.
